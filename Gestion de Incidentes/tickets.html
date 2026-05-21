@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Listado organizado de tickets registrados en el sistema Help Desk">
+    <title>Help Desk | Listado de Tickets</title>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>🛠️ Sistema Help Desk</h1>
+            <p>Gestión y seguimiento de tickets</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">📊 Dashboard</a></li>
+            <li><a href="reportar.html">📝 Reportar Incidente</a></li>
+            <li><a href="tickets.html">🎫 Ver Tickets</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <header>
+                <h2>Tickets Registrados</h2>
+                <p>A continuación se muestra el listado actual de incidentes reportados en el sistema.</p>
+            </header>
+
+            <article>
+                <h3>Incidentes Activos</h3>
+                
+                <!-- Tabla de tickets (demostrativa) -->
+                <table border="1" cellpadding="8" cellspacing="0">
+                    <caption>Listado de tickets de soporte técnico</caption>
+                    <thead>
+                        <tr>
+                            <th>ID Ticket</th>
+                            <th>Título</th>
+                            <th>Categoría</th>
+                            <th>Prioridad</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#1001</td>
+                            <td>Caída de red en piso 2</td>
+                            <td>Red</td>
+                            <td>Alta</td>
+                            <td>En revisión</td>
+                            <td>2025-05-19</td>
+                        </tr>
+                        <tr>
+                            <td>#1002</td>
+                            <td>Impresora no responde</td>
+                            <td>Hardware</td>
+                            <td>Media</td>
+                            <td>Pendiente</td>
+                            <td>2025-05-19</td>
+                        </tr>
+                        <tr>
+                            <td>#1003</td>
+                            <td>Error al actualizar ERP</td>
+                            <td>Software</td>
+                            <td>Alta</td>
+                            <td>Asignado</td>
+                            <td>2025-05-18</td>
+                        </tr>
+                        <tr>
+                            <td>#1004</td>
+                            <td>Teclado no funciona</td>
+                            <td>Hardware</td>
+                            <td>Baja</td>
+                            <td>Cerrado</td>
+                            <td>2025-05-17</td>
+                        </tr>
+                        <tr>
+                            <td>#1005</td>
+                            <td>Acceso denegado a carpeta compartida</td>
+                            <td>Red</td>
+                            <td>Media</td>
+                            <td>En proceso</td>
+                            <td>2025-05-18</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="6">Total de tickets mostrados: 5 | Última actualización: 19/05/2025</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </article>
+
+            <article>
+                <h3>Resumen por Categoría (lista estructurada)</h3>
+                <ul>
+                    <li><strong>Red</strong>: 2 tickets (1 Alta, 1 Media)</li>
+                    <li><strong>Hardware</strong>: 2 tickets (1 Media, 1 Baja)</li>
+                    <li><strong>Software</strong>: 1 ticket (Alta)</li>
+                </ul>
+                <p>Para más detalles, consulte al administrador del sistema.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 - Universidad Técnica de Manabí | Desarrollo de Sistemas Informáticos</p>
+        <p>Contacto: dpazmino0453@utm.edu.ec</p>
+    </footer>
+
+</body>
+</html>

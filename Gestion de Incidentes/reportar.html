@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario para reportar un nuevo incidente en el sistema Help Desk">
+    <title>Help Desk | Reportar Incidente</title>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>Sistema Help Desk</h1>
+            <p>Reporte de nuevo incidente</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">📊 Dashboard</a></li>
+            <li><a href="reportar.html">📝 Reportar Incidente</a></li>
+            <li><a href="tickets.html">🎫 Ver Tickets</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <header>
+                <h2>Formulario de Registro de Incidentes</h2>
+                <p>Complete todos los campos obligatorios para generar un nuevo ticket de soporte.</p>
+            </header>
+
+            <article>
+                <h3>Nuevo Incidente</h3>
+                <form action="#" method="post">
+                    <!-- Campo: Título del incidente -->
+                    <div>
+                        <label for="titulo">Título del incidente <span aria-label="obligatorio">*</span>:</label>
+                        <input type="text" id="titulo" name="titulo" placeholder="Ej: Caída de red en laboratorio 3" required>
+                    </div>
+
+                    <!-- Lista desplegable: Categorías -->
+                    <div>
+                        <label for="categoria">Categoría del incidente:</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">Seleccione una categoría</option>
+                            <option value="red">Red</option>
+                            <option value="hardware">Hardware</option>
+                            <option value="software">Software</option>
+                        </select>
+                    </div>
+
+                    <!-- Botones de radio: Prioridad -->
+                    <div>
+                        <span>Prioridad del incidente:</span>
+                        <div>
+                            <input type="radio" id="alta" name="prioridad" value="Alta" required>
+                            <label for="alta">Alta</label>
+
+                            <input type="radio" id="media" name="prioridad" value="Media">
+                            <label for="media">Media</label>
+
+                            <input type="radio" id="baja" name="prioridad" value="Baja">
+                            <label for="baja">Baja</label>
+                        </div>
+                    </div>
+
+                    <!-- Área de texto: Descripción -->
+                    <div>
+                        <label for="descripcion">Descripción detallada del problema:</label>
+                        <textarea id="descripcion" name="descripcion" rows="5" placeholder="Describa claramente el incidente, pasos para reproducirlo y cualquier información relevante..." required></textarea>
+                    </div>
+
+                    <!-- Botones de acción -->
+                    <div>
+                        <button type="submit">📨 Enviar Reporte</button>
+                        <button type="reset">🗑️ Limpiar formulario</button>
+                    </div>
+                </form>
+            </article>
+
+            <aside>
+                <h4>Recomendaciones para reportar</h4>
+                <p>Sea lo más específico posible en la descripción. Indique el equipo afectado, mensajes de error y hora del incidente.</p>
+            </aside>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 - Universidad Técnica de Manabí | Desarrollo de Sistemas Informáticos</p>
+        <p>Contacto: dpazmino0453@utm.edu.ec</p>
+    </footer>
+
+</body>
+</html>
