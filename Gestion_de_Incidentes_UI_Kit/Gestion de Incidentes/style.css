@@ -1,12 +1,7 @@
 /* =====================================================================
-   HELP DESK - DESIGN SYSTEM (UI KIT) v2
+   HELP DESK - DESIGN SYSTEM (UI KIT) v2.1 - RESPONSIVE
    Universidad Técnica de Manabí — Desarrollo de Sistemas Informáticos
-   Actividad #5: Librería de Componentes UI
-
-   Dirección de diseño: "Sala de control / centro de monitoreo"
-   - Fondo azul-marino profundo, acento cian de señal
-   - Tipografía técnica: Space Grotesk (títulos) + Inter (texto) + JetBrains Mono (datos/IDs)
-   - Firma visual: tarjetas de ticket con barra de prioridad + punto de estado con pulso
+   Actividad #6: Diseño Adaptable y Layout
    ===================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap');
@@ -23,7 +18,7 @@
   --color-surface-alt: #182a49;
   --color-border: #24344f;
 
-  --color-primary: #22d3ee;        /* Cian de señal — acento principal */
+  --color-primary: #22d3ee;
   --color-primary-dark: #0ea5c7;
   --color-primary-glow: rgba(34, 211, 238, 0.35);
 
@@ -99,12 +94,14 @@ code, .mono {
 
 a {
   color: var(--color-primary);
+  text-decoration: none;
 }
 
-/* ---------------------------------------------------------------------
-   ESTRUCTURA GENERAL
---------------------------------------------------------------------- */
+/* ============================================================
+   2. LAYOUT FLEXIBLE CON FLEXBOX Y GRID (Actividad #6)
+   ============================================================ */
 
+/* ---- 2.1 HEADER CON FLEXBOX ---- */
 header.hd-header {
   background: linear-gradient(135deg, var(--color-bg-alt), #0a1424 70%);
   border-bottom: 1px solid var(--color-border);
@@ -112,6 +109,11 @@ header.hd-header {
   padding: var(--spacing-lg) var(--spacing-xl);
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
 }
 
 header.hd-header::after {
@@ -139,6 +141,7 @@ header.hd-header p {
   font-size: var(--font-size-sm);
 }
 
+/* ---- 2.2 NAVEGACIÓN CON FLEXBOX (mejorada) ---- */
 nav.hd-nav {
   background-color: rgba(18, 30, 51, 0.85);
   backdrop-filter: blur(6px);
@@ -154,11 +157,12 @@ nav.hd-nav ul {
   list-style: none;
   margin: 0;
   padding: 0 var(--spacing-xl);
+  gap: 0.5rem;
 }
 
 nav.hd-nav a {
   display: block;
-  padding: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
   text-decoration: none;
   color: var(--color-text-muted);
   font-weight: 600;
@@ -166,6 +170,7 @@ nav.hd-nav a {
   letter-spacing: 0.02em;
   border-bottom: 2px solid transparent;
   transition: border-color var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
 }
 
 nav.hd-nav a:hover,
@@ -175,34 +180,41 @@ nav.hd-nav a:focus-visible {
   outline: none;
 }
 
+/* ---- 2.3 MAIN CONTAINER (flexible) ---- */
 main.hd-main {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: var(--spacing-xl);
+  width: 100%;
 }
 
-footer.hd-footer {
-  text-align: center;
-  padding: var(--spacing-lg);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-  border-top: 1px solid var(--color-border);
-  margin-top: var(--spacing-xl);
+/* ---- 2.4 DASHBOARD CON CSS GRID (mejorado) ---- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
 }
 
-/* =====================================================================
-   2. DESARROLLO DE COMPONENTES
-   ===================================================================== */
+/* ---- 2.5 ACCIONES RÁPIDAS CON FLEXBOX ---- */
+.quick-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  margin-top: var(--spacing-md);
+}
 
-/* ---------------------------------------------------------------------
-   2.1 BOTONES — con efecto ripple (ver script.js) y elevación al hover
---------------------------------------------------------------------- */
+/* ============================================================
+   3. COMPONENTES (UI KIT)
+   ============================================================ */
 
+/* ---- 3.1 BOTONES ---- */
 .btn {
   position: relative;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--spacing-xs);
   font-family: var(--font-display);
   font-size: 0.95rem;
@@ -217,6 +229,8 @@ footer.hd-footer {
               border-color var(--transition-fast),
               box-shadow var(--transition-fast),
               transform var(--transition-fast);
+  min-height: 44px;
+  min-width: 44px;
 }
 
 .btn:hover {
@@ -227,7 +241,6 @@ footer.hd-footer {
   transform: translateY(0);
 }
 
-/* Ripple: círculo generado por JS al hacer clic */
 .btn .ripple {
   position: absolute;
   border-radius: 50%;
@@ -292,10 +305,7 @@ footer.hd-footer {
   transform: none !important;
 }
 
-/* ---------------------------------------------------------------------
-   2.2 FORMULARIOS — glow animado al enfocar
---------------------------------------------------------------------- */
-
+/* ---- 3.2 FORMULARIOS ---- */
 .form-group {
   margin-bottom: var(--spacing-md);
 }
@@ -373,10 +383,7 @@ textarea.form-control {
   height: 1.15rem;
 }
 
-/* ---------------------------------------------------------------------
-   2.3 TARJETAS (CARDS) — firma visual: barra de prioridad + status dot
---------------------------------------------------------------------- */
-
+/* ---- 3.3 TARJETAS ---- */
 .card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -393,7 +400,6 @@ textarea.form-control {
   border-color: var(--color-secondary-dark);
 }
 
-/* Tarjeta de ticket con barra lateral de prioridad (firma visual) */
 .card--ticket {
   border-left: 4px solid var(--color-secondary);
   position: relative;
@@ -446,7 +452,7 @@ textarea.form-control {
   gap: var(--spacing-sm);
 }
 
-/* Punto de estado con pulso — indica actividad en vivo */
+/* ---- 3.4 STATUS DOT ---- */
 .status-dot {
   display: inline-block;
   width: 9px;
@@ -467,10 +473,7 @@ textarea.form-control {
   100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
 }
 
-/* ---------------------------------------------------------------------
-   2.4 BADGES DE PRIORIDAD Y ALERTAS
---------------------------------------------------------------------- */
-
+/* ---- 3.5 BADGES ---- */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -508,6 +511,7 @@ textarea.form-control {
   border: 1px solid var(--color-success);
 }
 
+/* ---- 3.6 ALERTAS ---- */
 .alert {
   padding: var(--spacing-md);
   border-radius: var(--radius-sm);
@@ -535,7 +539,7 @@ textarea.form-control {
   color: #fcd34d;
 }
 
-/* Toasts flotantes (notificaciones interactivas, ver script.js) */
+/* ---- 3.7 TOASTS ---- */
 .toast-container {
   position: fixed;
   bottom: var(--spacing-lg);
@@ -570,10 +574,7 @@ textarea.form-control {
   to { opacity: 0; transform: translateX(30px); }
 }
 
-/* ---------------------------------------------------------------------
-   2.5 TABLA DE TICKETS
---------------------------------------------------------------------- */
-
+/* ---- 3.8 TABLA ---- */
 .table-wrapper {
   overflow-x: auto;
   box-shadow: var(--shadow-sm);
@@ -625,16 +626,7 @@ table.hd-table tfoot td {
   color: var(--color-text-muted);
 }
 
-/* =====================================================================
-   3. UTILIDADES / RESPONSIVE / ACCESIBILIDAD
-   ===================================================================== */
-
-.grid {
-  display: grid;
-  gap: var(--spacing-lg);
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-}
-
+/* ---- 3.9 STAT CARD (para el dashboard) ---- */
 .stat-card {
   text-align: center;
 }
@@ -647,6 +639,222 @@ table.hd-table tfoot td {
   line-height: 1;
   margin-bottom: 0.3rem;
 }
+
+/* ---- 3.10 GRID UTILITY ---- */
+.grid {
+  display: grid;
+  gap: var(--spacing-lg);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* ============================================================
+   4. RESPONSIVE - MEDIA QUERIES (Actividad #6 - Punto 3)
+   ============================================================ */
+
+/* ---- 4.1 PUNTO DE RUPTURA: TABLETS Y MÓVILES (< 768px) ---- */
+@media (max-width: 768px) {
+  
+  /* HEADER: se apila verticalmente */
+  header.hd-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+  
+  header.hd-header h1 {
+    font-size: 1.4rem;
+  }
+
+  /* NAVEGACIÓN: menú vertical (requerido en la actividad) */
+  nav.hd-nav ul {
+    flex-direction: column;
+    padding: 0 var(--spacing-md);
+    width: 100%;
+    gap: 0;
+  }
+
+  nav.hd-nav a {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+    width: 100%;
+    white-space: normal;
+    text-align: left;
+  }
+
+  nav.hd-nav a:last-child {
+    border-bottom: none;
+  }
+
+  /* MAIN: reducción de padding */
+  main.hd-main {
+    padding: var(--spacing-md);
+  }
+
+  /* DASHBOARD GRID: una sola columna */
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  /* TARJETAS: se apilan mejor */
+  .card {
+    padding: var(--spacing-md);
+  }
+
+  .card__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+
+  /* TABLA: ocupa el 100% y evita desbordamiento horizontal */
+  .table-wrapper {
+    margin: 0 -8px;
+    border-radius: var(--radius-sm);
+  }
+
+  table.hd-table {
+    font-size: 0.85rem;
+  }
+
+  table.hd-table th,
+  table.hd-table td {
+    padding: var(--spacing-sm) var(--spacing-xs);
+    white-space: nowrap;
+  }
+
+  /* Para evitar que la tabla se desborde en móviles muy pequeños */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* FORMULARIOS: ancho completo */
+  .form-control {
+    font-size: 1rem; /* Evita zoom en iOS */
+  }
+
+  .form-check-group {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  /* BOTONES: se apilan verticalmente */
+  .quick-actions {
+    flex-direction: column;
+  }
+  
+  .quick-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* TOASTS: se ajustan al ancho de la pantalla */
+  .toast-container {
+    left: var(--spacing-md);
+    right: var(--spacing-md);
+    bottom: var(--spacing-md);
+  }
+
+  .toast {
+    max-width: none;
+  }
+
+  /* BADGES: tamaño más pequeño en móvil */
+  .badge {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+  }
+
+  /* STAT CARDS: tamaño de número más pequeño */
+  .stat-card__number {
+    font-size: 2rem;
+  }
+
+  /* FOOTER: texto más pequeño y centrado */
+  footer.hd-footer {
+    padding: var(--spacing-md);
+    font-size: 0.75rem;
+  }
+}
+
+/* ---- 4.2 PUNTO DE RUPTURA: MÓVILES MUY PEQUEÑOS (< 480px) ---- */
+@media (max-width: 480px) {
+  header.hd-header h1 {
+    font-size: 1.2rem;
+  }
+
+  header.hd-header p {
+    font-size: 0.75rem;
+  }
+
+  main.hd-main {
+    padding: var(--spacing-sm);
+  }
+
+  .card {
+    padding: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .card__title {
+    font-size: 1.1rem;
+  }
+
+  .btn {
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+    min-height: 40px;
+    min-width: 40px;
+  }
+
+  table.hd-table {
+    font-size: 0.75rem;
+  }
+
+  table.hd-table th,
+  table.hd-table td {
+    padding: 0.3rem 0.4rem;
+  }
+
+  .stat-card__number {
+    font-size: 1.8rem;
+  }
+}
+
+/* ---- 4.3 PUNTO DE RUPTURA: TABLETS (769px - 1024px) ---- */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  header.hd-header h1 {
+    font-size: 1.5rem;
+  }
+
+  main.hd-main {
+    padding: var(--spacing-lg);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---- 4.4 PUNTO DE RUPTURA: PANTALLAS GRANDES (> 1200px) ---- */
+@media (min-width: 1201px) {
+  main.hd-main {
+    max-width: 1300px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ============================================================
+   5. UTILIDADES / ACCESIBILIDAD
+   ============================================================ */
 
 .sr-only {
   position: absolute;
@@ -673,30 +881,5 @@ textarea:focus-visible {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
-  }
-}
-
-@media (max-width: 640px) {
-  nav.hd-nav ul {
-    flex-direction: column;
-    padding: 0;
-  }
-
-  main.hd-main {
-    padding: var(--spacing-md);
-  }
-
-  .card__header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .toast-container {
-    left: var(--spacing-md);
-    right: var(--spacing-md);
-  }
-
-  .toast {
-    max-width: none;
   }
 }
