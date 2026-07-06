@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Design System / UI Kit del Sistema Help Desk - Componentes reutilizables">
+    <title>Help Desk | Design System (UI Kit)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="hd-header">
+        <div>
+            <h1>🎛️ Help Desk — Design System</h1>
+            <p>// librería de componentes UI · actividad #5</p>
+        </div>
+    </header>
+
+    <nav class="hd-nav">
+        <ul>
+            <li><a href="index.html">📊 Dashboard</a></li>
+            <li><a href="reportar.html">📝 Reportar Incidente</a></li>
+            <li><a href="tickets.html">🎫 Ver Tickets</a></li>
+            <li><a href="ui-kit.html">🎨 UI Kit</a></li>
+        </ul>
+    </nav>
+
+    <main class="hd-main">
+
+        <!-- ============================================================
+             1. BOTONES
+        ============================================================ -->
+        <section aria-labelledby="sec-botones">
+            <h2 id="sec-botones">1. Botones</h2>
+            <p>Tres variantes con elevación al <code>:hover</code>, glow al <code>:focus</code> y efecto <em>ripple</em> al hacer clic.</p>
+
+            <div class="card">
+                <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                    <button class="btn btn--primary" data-toast="success:✅ Ticket guardado correctamente">Guardar ticket</button>
+                    <button class="btn btn--secondary" data-toast="info:Operación cancelada">Cancelar</button>
+                    <button class="btn btn--danger" data-toast="error:🗑️ Ticket eliminado">Eliminar</button>
+                    <button class="btn btn--primary" disabled>Deshabilitado</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             2. FORMULARIOS
+        ============================================================ -->
+        <section aria-labelledby="sec-forms">
+            <h2 id="sec-forms">2. Formularios</h2>
+            <p>Campos con glow animado al enfocar y contador de caracteres en vivo.</p>
+
+            <div class="card">
+                <form data-demo-form>
+                    <div class="form-group">
+                        <label for="demo-titulo">Título del incidente</label>
+                        <input class="form-control" type="text" id="demo-titulo" placeholder="Ej: Caída de red en laboratorio 3">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="demo-categoria">Categoría</label>
+                        <select class="form-control" id="demo-categoria">
+                            <option value="">Seleccione una categoría</option>
+                            <option value="red">Red</option>
+                            <option value="hardware">Hardware</option>
+                            <option value="software">Software</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <span>Prioridad</span>
+                        <div class="form-check-group">
+                            <div class="form-check">
+                                <input type="radio" id="demo-alta" name="demo-prioridad">
+                                <label for="demo-alta">Alta</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" id="demo-media" name="demo-prioridad">
+                                <label for="demo-media">Media</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" id="demo-baja" name="demo-prioridad">
+                                <label for="demo-baja">Baja</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="demo-descripcion">Descripción</label>
+                        <textarea class="form-control" id="demo-descripcion" rows="3" maxlength="200" data-counter placeholder="Describa el incidente..."></textarea>
+                    </div>
+
+                    <button class="btn btn--primary" type="submit">📨 Enviar Reporte (demo)</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             3. TARJETAS (CARDS)
+        ============================================================ -->
+        <section aria-labelledby="sec-cards">
+            <h2 id="sec-cards">3. Tarjetas (Cards)</h2>
+            <p>Firma visual del sistema: barra lateral de color según prioridad + punto de estado con pulso, como un panel de monitoreo.</p>
+
+            <div class="grid">
+                <article class="card card--ticket card--alta">
+                    <div class="card__header">
+                        <h3 class="card__title"><span class="card__ticket-id">#1001</span> Caída de red</h3>
+                        <span class="badge badge--alta">Alta</span>
+                    </div>
+                    <p class="card__meta"><span class="status-dot status-dot--danger"></span>Categoría: Red · En revisión</p>
+                    <div class="card__body">
+                        <p>Se reporta pérdida total de conectividad en el piso 2 desde las 08:00 am.</p>
+                    </div>
+                    <div class="card__footer">
+                        <span>19/05/2026</span>
+                        <span>Soporte N1</span>
+                    </div>
+                </article>
+
+                <article class="card card--ticket card--media">
+                    <div class="card__header">
+                        <h3 class="card__title"><span class="card__ticket-id">#1002</span> Impresora no responde</h3>
+                        <span class="badge badge--media">Media</span>
+                    </div>
+                    <p class="card__meta"><span class="status-dot status-dot--warning"></span>Categoría: Hardware · Pendiente</p>
+                    <div class="card__body">
+                        <p>La impresora del área administrativa no imprime desde ayer.</p>
+                    </div>
+                    <div class="card__footer">
+                        <span>19/05/2026</span>
+                        <span>Soporte N1</span>
+                    </div>
+                </article>
+
+                <article class="card card--ticket card--baja">
+                    <div class="card__header">
+                        <h3 class="card__title"><span class="card__ticket-id">#1004</span> Teclado no funciona</h3>
+                        <span class="badge badge--baja">Baja</span>
+                    </div>
+                    <p class="card__meta"><span class="status-dot"></span>Categoría: Hardware · Cerrado</p>
+                    <div class="card__body">
+                        <p>Se reemplazó el periférico dañado y se verificó su funcionamiento.</p>
+                    </div>
+                    <div class="card__footer">
+                        <span>17/05/2026</span>
+                        <span>Soporte N1</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4. ALERTAS / BADGES / TOASTS
+        ============================================================ -->
+        <section aria-labelledby="sec-alertas">
+            <h2 id="sec-alertas">4. Alertas, Badges y Notificaciones</h2>
+            <p>Etiquetas de prioridad, mensajes en línea y notificaciones flotantes tipo toast.</p>
+
+            <div class="card">
+                <h3>Badges de prioridad</h3>
+                <p>
+                    <span class="badge badge--alta">Alta</span>
+                    <span class="badge badge--media">Media</span>
+                    <span class="badge badge--baja">Baja</span>
+                </p>
+
+                <h3>Mensajes de alerta</h3>
+                <div class="alert alert--success">✅ Ticket #1006 creado correctamente.</div>
+                <div class="alert alert--warning">⚠️ El ticket lleva más de 48 horas sin actualizarse.</div>
+                <div class="alert alert--error">❌ No se pudo asignar el ticket. Intente nuevamente.</div>
+
+                <h3>Notificaciones toast (haz clic para probar)</h3>
+                <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                    <button class="btn btn--secondary" data-toast="success:✅ Ticket actualizado">Disparar toast de éxito</button>
+                    <button class="btn btn--secondary" data-toast="error:❌ Error de conexión">Disparar toast de error</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             5. TIPOGRAFÍA
+        ============================================================ -->
+        <section aria-labelledby="sec-type">
+            <h2 id="sec-type">5. Tipografía</h2>
+            <div class="card">
+                <h1 style="margin-bottom:0.2rem;">Aa Space Grotesk</h1>
+                <p class="card__meta" style="margin-bottom:1rem;">Títulos y elementos de marca</p>
+                <p style="font-size:1.1rem;">Aa Inter — texto de párrafo, legible en pantallas oscuras y claras.</p>
+                <p class="card__meta">Aa JetBrains Mono — <span class="mono">#1001, IDs, datos técnicos</span></p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="hd-footer">
+        <p>© 2026 - Universidad Técnica de Manabí | Desarrollo de Sistemas Informáticos</p>
+        <p>Design System – Actividad #5 | Contacto: dpazmino0453@utm.edu.ec</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
