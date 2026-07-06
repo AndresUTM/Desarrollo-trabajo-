@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario para reportar un nuevo incidente en el sistema Help Desk">
+    <title>Help Desk | Reportar Incidente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="hd-header">
+        <div>
+            <h1>Sistema Help Desk</h1>
+            <p>Reporte de nuevo incidente</p>
+        </div>
+    </header>
+
+    <nav class="hd-nav">
+        <ul>
+            <li><a href="index.html">📊 Dashboard</a></li>
+            <li><a href="reportar.html">📝 Reportar Incidente</a></li>
+            <li><a href="tickets.html">🎫 Ver Tickets</a></li>
+            <li><a href="ui-kit.html">🎨 UI Kit</a></li>
+        </ul>
+    </nav>
+
+    <main class="hd-main">
+        <section>
+            <header>
+                <h2>Formulario de Registro de Incidentes</h2>
+                <p>Complete todos los campos obligatorios para generar un nuevo ticket de soporte.</p>
+            </header>
+
+            <article class="card">
+                <h3>Nuevo Incidente</h3>
+                <form action="#" method="post" data-demo-form>
+                    <!-- Campo: Título del incidente -->
+                    <div class="form-group">
+                        <label for="titulo">Título del incidente <span aria-label="obligatorio">*</span>:</label>
+                        <input class="form-control" type="text" id="titulo" name="titulo" placeholder="Ej: Caída de red en laboratorio 3" required>
+                    </div>
+
+                    <!-- Lista desplegable: Categorías -->
+                    <div class="form-group">
+                        <label for="categoria">Categoría del incidente:</label>
+                        <select class="form-control" id="categoria" name="categoria" required>
+                            <option value="">Seleccione una categoría</option>
+                            <option value="red">Red</option>
+                            <option value="hardware">Hardware</option>
+                            <option value="software">Software</option>
+                        </select>
+                    </div>
+
+                    <!-- Botones de radio: Prioridad -->
+                    <div class="form-group">
+                        <span>Prioridad del incidente:</span>
+                        <div class="form-check-group">
+                            <div class="form-check">
+                                <input type="radio" id="alta" name="prioridad" value="Alta" required>
+                                <label for="alta">Alta</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" id="media" name="prioridad" value="Media">
+                                <label for="media">Media</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" id="baja" name="prioridad" value="Baja">
+                                <label for="baja">Baja</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Área de texto: Descripción -->
+                    <div class="form-group">
+                        <label for="descripcion">Descripción detallada del problema:</label>
+                        <textarea class="form-control" id="descripcion" name="descripcion" rows="5" maxlength="500" data-counter placeholder="Describa claramente el incidente, pasos para reproducirlo y cualquier información relevante..." required></textarea>
+                    </div>
+
+                    <!-- Botones de acción -->
+                    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                        <button class="btn btn--primary" type="submit">📨 Enviar Reporte</button>
+                        <button class="btn btn--secondary" type="reset">🗑️ Limpiar formulario</button>
+                    </div>
+                </form>
+            </article>
+
+            <aside class="alert alert--warning">
+                <h4>Recomendaciones para reportar</h4>
+                <p>Sea lo más específico posible en la descripción. Indique el equipo afectado, mensajes de error y hora del incidente.</p>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="hd-footer">
+        <p>© 2026 - Universidad Técnica de Manabí | Desarrollo de Sistemas Informáticos</p>
+        <p>Contacto: dpazmino0453@utm.edu.ec</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

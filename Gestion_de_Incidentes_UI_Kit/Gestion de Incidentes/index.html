@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de gestión de incidentes Help Desk - Dashboard principal">
+    <title>Help Desk | Dashboard</title>
+    <!-- Favicon opcional -->
+    <!-- <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon"> -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="hd-header">
+        <div>
+            <!-- Logo textual para cumplir con la estructura -->
+            <h1> Sistema Help Desk</h1>
+            <p>Gestión integral de incidentes TI</p>
+        </div>
+    </header>
+
+    <nav class="hd-nav">
+        <ul>
+            <li><a href="index.html">📊 Dashboard</a></li>
+            <li><a href="reportar.html">📝 Reportar Incidente</a></li>
+            <li><a href="tickets.html">🎫 Ver Tickets</a></li>
+            <li><a href="ui-kit.html">🎨 UI Kit</a></li>
+        </ul>
+    </nav>
+
+    <main class="hd-main">
+        <section>
+            <header>
+                <h2>Bienvenido al Sistema de Gestión de Incidentes</h2>
+                <p>Plataforma centralizada para el registro, seguimiento y resolución de incidentes tecnológicos.</p>
+            </header>
+
+            <article class="card">
+                <h3>Resumen del Sistema</h3>
+                <p>Este sistema permite a los usuarios reportar fallas técnicas, asignar prioridades y dar seguimiento a cada ticket hasta su resolución final.</p>
+                <p>Utilice el menú de navegación para acceder a las diferentes funcionalidades.</p>
+            </article>
+
+            <article class="card">
+                <h3>Estadísticas Rápidas</h3>
+                <div class="grid">
+                    <div class="card stat-card">
+                        <p class="stat-card__number" data-target="12">0</p>
+                        <p class="card__meta">Total de tickets activos</p>
+                    </div>
+                    <div class="card stat-card">
+                        <p class="stat-card__number" data-target="5">0</p>
+                        <p class="card__meta">Tickets por resolver <span class="badge badge--alta">Alta</span></p>
+                    </div>
+                    <div class="card stat-card">
+                        <p class="stat-card__number" data-target="4">0</p>
+                        <p class="card__meta">Tickets en proceso <span class="badge badge--media">Media</span></p>
+                    </div>
+                    <div class="card stat-card">
+                        <p class="stat-card__number" data-target="3">0</p>
+                        <p class="card__meta">Tickets cerrados hoy <span class="badge badge--baja">Baja</span></p>
+                    </div>
+                </div>
+                <p><em>*(Datos demostrativos - Dashboard en construcción)*</em></p>
+            </article>
+
+            <section>
+                <h3>Accesos Directos</h3>
+                <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                    <a class="btn btn--primary" href="reportar.html">+ Reportar nuevo incidente</a>
+                    <a class="btn btn--secondary" href="tickets.html">Ver listado completo de tickets</a>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="hd-footer">
+        <p>© 2026 - Universidad Técnica de Manabí | Desarrollo de Sistemas Informáticos</p>
+        <p>Contacto: dpazmino0453@utm.edu.ec | Todos los derechos reservados</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
