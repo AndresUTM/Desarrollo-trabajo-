@@ -11,15 +11,18 @@
 
     <header class="hd-header">
         <div>
-            <h1>Sistema Help Desk</h1>
+            <h1>📝 Sistema Help Desk</h1>
             <p>Reporte de nuevo incidente</p>
+        </div>
+        <div>
+            <span class="badge badge--media">📝 Reportar</span>
         </div>
     </header>
 
     <nav class="hd-nav">
         <ul>
             <li><a href="index.html">📊 Dashboard</a></li>
-            <li><a href="reportar.html">📝 Reportar Incidente</a></li>
+            <li><a href="reportar.html" class="active">📝 Reportar Incidente</a></li>
             <li><a href="tickets.html">🎫 Ver Tickets</a></li>
             <li><a href="ui-kit.html">🎨 UI Kit</a></li>
         </ul>
@@ -58,15 +61,15 @@
                         <div class="form-check-group">
                             <div class="form-check">
                                 <input type="radio" id="alta" name="prioridad" value="Alta" required>
-                                <label for="alta">Alta</label>
+                                <label for="alta"><span class="badge badge--alta">Alta</span></label>
                             </div>
                             <div class="form-check">
                                 <input type="radio" id="media" name="prioridad" value="Media">
-                                <label for="media">Media</label>
+                                <label for="media"><span class="badge badge--media">Media</span></label>
                             </div>
                             <div class="form-check">
                                 <input type="radio" id="baja" name="prioridad" value="Baja">
-                                <label for="baja">Baja</label>
+                                <label for="baja"><span class="badge badge--baja">Baja</span></label>
                             </div>
                         </div>
                     </div>
@@ -77,8 +80,8 @@
                         <textarea class="form-control" id="descripcion" name="descripcion" rows="5" maxlength="500" data-counter placeholder="Describa claramente el incidente, pasos para reproducirlo y cualquier información relevante..." required></textarea>
                     </div>
 
-                    <!-- Botones de acción -->
-                    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                    <!-- Botones de acción con Flexbox -->
+                    <div class="quick-actions">
                         <button class="btn btn--primary" type="submit">📨 Enviar Reporte</button>
                         <button class="btn btn--secondary" type="reset">🗑️ Limpiar formulario</button>
                     </div>
@@ -86,7 +89,7 @@
             </article>
 
             <aside class="alert alert--warning">
-                <h4>Recomendaciones para reportar</h4>
+                <h4>⚠️ Recomendaciones para reportar</h4>
                 <p>Sea lo más específico posible en la descripción. Indique el equipo afectado, mensajes de error y hora del incidente.</p>
             </aside>
         </section>

@@ -5,23 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Sistema de gestión de incidentes Help Desk - Dashboard principal">
     <title>Help Desk | Dashboard</title>
-    <!-- Favicon opcional -->
-    <!-- <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon"> -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header class="hd-header">
         <div>
-            <!-- Logo textual para cumplir con la estructura -->
-            <h1> Sistema Help Desk</h1>
+            <h1>🖥️ Sistema Help Desk</h1>
             <p>Gestión integral de incidentes TI</p>
+        </div>
+        <div>
+            <span class="badge badge--media">📊 Dashboard</span>
         </div>
     </header>
 
     <nav class="hd-nav">
         <ul>
-            <li><a href="index.html">📊 Dashboard</a></li>
+            <li><a href="index.html" class="active">📊 Dashboard</a></li>
             <li><a href="reportar.html">📝 Reportar Incidente</a></li>
             <li><a href="tickets.html">🎫 Ver Tickets</a></li>
             <li><a href="ui-kit.html">🎨 UI Kit</a></li>
@@ -35,40 +35,75 @@
                 <p>Plataforma centralizada para el registro, seguimiento y resolución de incidentes tecnológicos.</p>
             </header>
 
+            <!-- DASHBOARD CON CSS GRID (Layout Flexible) -->
+            <div class="dashboard-grid">
+                <article class="card stat-card">
+                    <p class="stat-card__number" data-target="12">0</p>
+                    <p class="card__meta">Total de tickets activos</p>
+                </article>
+                <article class="card stat-card">
+                    <p class="stat-card__number" data-target="5">0</p>
+                    <p class="card__meta">Tickets por resolver <span class="badge badge--alta">Alta</span></p>
+                </article>
+                <article class="card stat-card">
+                    <p class="stat-card__number" data-target="4">0</p>
+                    <p class="card__meta">Tickets en proceso <span class="badge badge--media">Media</span></p>
+                </article>
+                <article class="card stat-card">
+                    <p class="stat-card__number" data-target="3">0</p>
+                    <p class="card__meta">Tickets cerrados hoy <span class="badge badge--baja">Baja</span></p>
+                </article>
+            </div>
+
+            <!-- TARJETA DE INFORMACIÓN -->
             <article class="card">
                 <h3>Resumen del Sistema</h3>
                 <p>Este sistema permite a los usuarios reportar fallas técnicas, asignar prioridades y dar seguimiento a cada ticket hasta su resolución final.</p>
                 <p>Utilice el menú de navegación para acceder a las diferentes funcionalidades.</p>
             </article>
 
-            <article class="card">
-                <h3>Estadísticas Rápidas</h3>
-                <div class="grid">
-                    <div class="card stat-card">
-                        <p class="stat-card__number" data-target="12">0</p>
-                        <p class="card__meta">Total de tickets activos</p>
-                    </div>
-                    <div class="card stat-card">
-                        <p class="stat-card__number" data-target="5">0</p>
-                        <p class="card__meta">Tickets por resolver <span class="badge badge--alta">Alta</span></p>
-                    </div>
-                    <div class="card stat-card">
-                        <p class="stat-card__number" data-target="4">0</p>
-                        <p class="card__meta">Tickets en proceso <span class="badge badge--media">Media</span></p>
-                    </div>
-                    <div class="card stat-card">
-                        <p class="stat-card__number" data-target="3">0</p>
-                        <p class="card__meta">Tickets cerrados hoy <span class="badge badge--baja">Baja</span></p>
-                    </div>
-                </div>
-                <p><em>*(Datos demostrativos - Dashboard en construcción)*</em></p>
-            </article>
-
+            <!-- ACCIONES RÁPIDAS CON FLEXBOX -->
             <section>
                 <h3>Accesos Directos</h3>
-                <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-                    <a class="btn btn--primary" href="reportar.html">+ Reportar nuevo incidente</a>
-                    <a class="btn btn--secondary" href="tickets.html">Ver listado completo de tickets</a>
+                <div class="quick-actions">
+                    <a class="btn btn--primary" href="reportar.html">➕ Reportar nuevo incidente</a>
+                    <a class="btn btn--secondary" href="tickets.html">📋 Ver listado completo de tickets</a>
+                </div>
+            </section>
+
+            <!-- TARJETAS DE TICKETS RECIENTES (ejemplo con layout de grid) -->
+            <section style="margin-top: var(--spacing-xl);">
+                <h3>Tickets Recientes</h3>
+                <div class="grid">
+                    <article class="card card--ticket card--alta">
+                        <div class="card__header">
+                            <h4 class="card__title"><span class="card__ticket-id">#1001</span> Caída de red</h4>
+                            <span class="badge badge--alta">Alta</span>
+                        </div>
+                        <p class="card__meta"><span class="status-dot status-dot--danger"></span>Red · En revisión</p>
+                        <div class="card__body">
+                            <p>Pérdida total de conectividad en el piso 2 desde las 08:00 am.</p>
+                        </div>
+                        <div class="card__footer">
+                            <span>19/05/2026</span>
+                            <span>Soporte N1</span>
+                        </div>
+                    </article>
+
+                    <article class="card card--ticket card--media">
+                        <div class="card__header">
+                            <h4 class="card__title"><span class="card__ticket-id">#1002</span> Impresora no responde</h4>
+                            <span class="badge badge--media">Media</span>
+                        </div>
+                        <p class="card__meta"><span class="status-dot status-dot--warning"></span>Hardware · Pendiente</p>
+                        <div class="card__body">
+                            <p>La impresora del área administrativa no imprime desde ayer.</p>
+                        </div>
+                        <div class="card__footer">
+                            <span>19/05/2026</span>
+                            <span>Soporte N1</span>
+                        </div>
+                    </article>
                 </div>
             </section>
         </section>

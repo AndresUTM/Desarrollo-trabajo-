@@ -11,8 +11,11 @@
 
     <header class="hd-header">
         <div>
-            <h1>🛠️ Sistema Help Desk</h1>
+            <h1>🎫 Sistema Help Desk</h1>
             <p>Gestión y seguimiento de tickets</p>
+        </div>
+        <div>
+            <span class="badge badge--media">📋 Tickets</span>
         </div>
     </header>
 
@@ -20,7 +23,7 @@
         <ul>
             <li><a href="index.html">📊 Dashboard</a></li>
             <li><a href="reportar.html">📝 Reportar Incidente</a></li>
-            <li><a href="tickets.html">🎫 Ver Tickets</a></li>
+            <li><a href="tickets.html" class="active">🎫 Ver Tickets</a></li>
             <li><a href="ui-kit.html">🎨 UI Kit</a></li>
         </ul>
     </nav>
@@ -32,10 +35,16 @@
                 <p>A continuación se muestra el listado actual de incidentes reportados en el sistema.</p>
             </header>
 
+            <!-- ACCIONES RÁPIDAS -->
+            <div class="quick-actions" style="margin-bottom: var(--spacing-lg);">
+                <a class="btn btn--primary" href="reportar.html">➕ Reportar nuevo incidente</a>
+                <button class="btn btn--secondary" data-toast="info:🔄 Actualizando listado...">🔄 Actualizar</button>
+            </div>
+
             <article class="card">
                 <h3>Incidentes Activos</h3>
 
-                <!-- Tabla de tickets (demostrativa) -->
+                <!-- Tabla de tickets con scroll horizontal en móviles -->
                 <div class="table-wrapper">
                     <table class="hd-table">
                         <caption>Listado de tickets de soporte técnico</caption>
@@ -51,43 +60,43 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td>#1001</td>
+                                <td><span class="mono">#1001</span></td>
                                 <td>Caída de red en piso 2</td>
                                 <td>Red</td>
                                 <td><span class="badge badge--alta">Alta</span></td>
-                                <td>En revisión</td>
+                                <td><span class="status-dot status-dot--danger"></span> En revisión</td>
                                 <td>2025-05-19</td>
                             </tr>
                             <tr>
-                                <td>#1002</td>
+                                <td><span class="mono">#1002</span></td>
                                 <td>Impresora no responde</td>
                                 <td>Hardware</td>
                                 <td><span class="badge badge--media">Media</span></td>
-                                <td>Pendiente</td>
+                                <td><span class="status-dot status-dot--warning"></span> Pendiente</td>
                                 <td>2025-05-19</td>
                             </tr>
                             <tr>
-                                <td>#1003</td>
+                                <td><span class="mono">#1003</span></td>
                                 <td>Error al actualizar ERP</td>
                                 <td>Software</td>
                                 <td><span class="badge badge--alta">Alta</span></td>
-                                <td>Asignado</td>
+                                <td><span class="status-dot status-dot--warning"></span> Asignado</td>
                                 <td>2025-05-18</td>
                             </tr>
                             <tr>
-                                <td>#1004</td>
+                                <td><span class="mono">#1004</span></td>
                                 <td>Teclado no funciona</td>
                                 <td>Hardware</td>
                                 <td><span class="badge badge--baja">Baja</span></td>
-                                <td>Cerrado</td>
+                                <td><span class="status-dot"></span> Cerrado</td>
                                 <td>2025-05-17</td>
                             </tr>
                             <tr>
-                                <td>#1005</td>
+                                <td><span class="mono">#1005</span></td>
                                 <td>Acceso denegado a carpeta compartida</td>
                                 <td>Red</td>
                                 <td><span class="badge badge--media">Media</span></td>
-                                <td>En proceso</td>
+                                <td><span class="status-dot status-dot--warning"></span> En proceso</td>
                                 <td>2025-05-18</td>
                             </tr>
                         </tbody>
@@ -100,14 +109,32 @@
                 </div>
             </article>
 
+            <!-- TARJETAS DE RESÚMEN EN GRID -->
             <article class="card">
-                <h3>Resumen por Categoría (lista estructurada)</h3>
-                <ul>
-                    <li><strong>Red</strong>: 2 tickets (1 Alta, 1 Media)</li>
-                    <li><strong>Hardware</strong>: 2 tickets (1 Media, 1 Baja)</li>
-                    <li><strong>Software</strong>: 1 ticket (Alta)</li>
-                </ul>
-                <p>Para más detalles, consulte al administrador del sistema.</p>
+                <h3>Resumen por Categoría</h3>
+                <div class="grid">
+                    <div class="card card--ticket card--alta" style="margin-bottom: 0;">
+                        <div class="card__header">
+                            <h4>Red</h4>
+                            <span class="badge badge--alta">2 tickets</span>
+                        </div>
+                        <p class="card__meta">1 Alta, 1 Media</p>
+                    </div>
+                    <div class="card card--ticket card--media" style="margin-bottom: 0;">
+                        <div class="card__header">
+                            <h4>Hardware</h4>
+                            <span class="badge badge--media">2 tickets</span>
+                        </div>
+                        <p class="card__meta">1 Media, 1 Baja</p>
+                    </div>
+                    <div class="card card--ticket" style="margin-bottom: 0;">
+                        <div class="card__header">
+                            <h4>Software</h4>
+                            <span class="badge badge--alta">1 ticket</span>
+                        </div>
+                        <p class="card__meta">Alta</p>
+                    </div>
+                </div>
             </article>
         </section>
     </main>
